@@ -95,8 +95,9 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 .timing i{width:32px;height:1px;background:var(--gold)}
 .notice,.aside,small,footer p{font:normal 13px/1.85 "Yu Gothic Medium","Hiragino Kaku Gothic ProN","Segoe UI",sans-serif;letter-spacing:.04em}
 .notice{text-align:center;padding:14px 5%;background:#22281e;color:#dedcca;font-size:12px}
-.sheet{background:var(--paper);color:var(--ink);color-scheme:light}
+.sheet{--heading-rule:#80612e;background:var(--paper);color:var(--ink);color-scheme:light}
 h2{font-size:clamp(32px,3.1vw,58px);font-weight:500;line-height:1.6;letter-spacing:.08em}
+main section h2::before{content:"";display:block;width:42px;height:1px;margin-bottom:clamp(12px,1.6vw,20px);background:var(--heading-rule,var(--gold))}
 :lang(en) h2{letter-spacing:-.03em;line-height:1.14;font-family:var(--latin)}
 /* Keep each destination centered in the visible area below the fixed bar.
    Taller content can grow naturally without clipping or an inner scrollbar. */
