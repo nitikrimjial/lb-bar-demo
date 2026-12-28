@@ -149,12 +149,14 @@ main>section[id]{
 #photos button:after{position:absolute;content:"+";bottom:12px;right:14px;background:#0a0e0c94;width:36px;height:36px;border:1px solid #fffb;border-radius:50%;font:24px/36px var(--latin)}
 .gallery-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
 #gallery-label{color:#e6d6b8;font-size:16px}
-.access{grid-template-columns:41fr 50fr;gap:9%}
-.route{margin:23px 0 32px;font-size:18px;line-height:2}
-.map{background:var(--ink);color:var(--paper);max-width:340px;gap:15px;justify-content:flex-start;padding:16px 22px;font-size:15px}
+.access{grid-template-columns:minmax(0,44fr) minmax(0,50fr);column-gap:6%;row-gap:22px}
+.visit-map{grid-area:1/2/3/3;align-self:center;display:grid;grid-template-columns:minmax(0,1fr)}
+#map-frame{width:100%;height:clamp(340px,min(41vw,100svh - 206px),510px);background:#dddcd2;border:1px solid #b4b6a8;border-bottom:0;display:block}
+.route{margin-top:16px;font-size:17px;line-height:1.85}
+.map{background:var(--ink);color:var(--paper);gap:15px;justify-content:flex-start;padding:15px 22px;font-size:15px}
 .map:hover{background:#454f36}
 .map svg:last-child{margin-left:auto;width:13px}
-dl>div{display:grid;grid-template-columns:25% 1fr;gap:4%;border-top:1px solid #adad9a;padding:23px 0}
+dl>div{display:grid;grid-template-columns:23% 1fr;gap:4%;border-top:1px solid #adad9a;padding:clamp(12px,2svh,20px) 0}
 dl>div:last-child{border-bottom:1px solid #adad9a}
 dt{color:#665435}
 dd small{color:#515845}
@@ -177,7 +179,8 @@ dialog::backdrop{background:#080c08ed}
  nav{gap:16px;font-size:14px;letter-spacing:.04em}
  .location{padding:9px 15px}
  .verse{left:15%}
- .menu-wrap,.access{gap:6%}
+ .menu-wrap{gap:6%}
+ .access{column-gap:4%}
  #choices{gap:6px 18px}
 }
 @media(max-width:940px){
@@ -194,7 +197,12 @@ dialog::backdrop{background:#080c08ed}
  .verse{left:11%}
  .scenes img{object-position:62% center}
  .words p{font-size:15px}
- .menu-wrap,.access{grid-template-columns:1fr;gap:42px}
+ .menu-wrap{grid-template-columns:1fr;gap:42px}
+ .access{grid-template-columns:minmax(0,1fr);gap:12px}
+ .visit-map{grid-area:auto}
+ .access .caption{display:none}
+ .route{margin-top:6px}
+ #map-frame{height:clamp(250px,30svh,350px)}
  .charge{padding-top:0;border:none;margin:20px 0 8px}
  .aside{max-width:none}
  .menu,.access{padding-inline:max(var(--side),calc(50% - 340px))}
@@ -232,7 +240,8 @@ dialog::backdrop{background:#080c08ed}
  .textlink{margin-top:18px}
  .caption{font-size:18px;margin-bottom:12px}
  .menu,.access,.gallery{padding-inline:7%}
- .menu-wrap,.access{gap:20px}
+ .menu-wrap{gap:20px}
+ .access{gap:14px}
  .charge{margin:12px 0 6px}
  #choices{padding-bottom:10px;gap:4px 15px}
  #items>div{margin-top:clamp(5px,calc(6svh - 39px),18px)}
@@ -246,12 +255,15 @@ dialog::backdrop{background:#080c08ed}
  #photos [data-slot="right"]{left:100%}
  .gallery-bar{margin-top:14px}
  #gallery-label{font-size:14px;letter-spacing:0}
- .route{font-size:16px;margin:12px 0 18px}
- dl>div{grid-template-columns:1fr;gap:4px;font-size:15px;padding:clamp(10px,calc(5svh - 24px),22px) 0}
+ .route{font-size:15px;margin-top:6px;line-height:1.6}
+ #map-frame{height:clamp(225px,31svh,330px)}
+ dl>div{grid-template-columns:22% 1fr;gap:8px;font-size:14px;padding:9px 0;line-height:1.65}
+ #address{overflow-wrap:anywhere}
+ #copy{padding-block:5px}
  .light-controls{padding:10px}
  footer{display:grid;grid-template-columns:1fr auto;text-align:left;padding:38px var(--side)}
  footer div{grid-area:2/1/3/3}
- .map{padding:14px;font-size:14px;gap:10px}
+ .map{padding:10px 14px;font-size:14px;gap:10px}
 }
 @media(max-width:410px){
  .hero-foot .controls{gap:1px}
@@ -308,7 +320,7 @@ dialog::backdrop{background:#080c08ed}
  </nav>
  <div class="toolbar">
   <div class="languages"><button lang="ja" id="jp" aria-label="日本語" aria-pressed="true">JP</button><i></i><button lang="en" id="en" aria-label="English" aria-pressed="false">EN</button></div>
-  <a class="location" href="https://www.google.com/maps/search/?api=1&amp;query=東京都目黒区鷹番3-8-4+GGビル" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-en="Map">地図を見る</span></a>
+  <a class="location" href="#access"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-en="Map">地図を見る</span></a>
   <button class="burger" aria-expanded="false" aria-controls="links" aria-label="ナビゲーションを開く"><span></span><span></span></button>
  </div>
 </header>
@@ -373,10 +385,13 @@ dialog::backdrop{background:#080c08ed}
   </div>
  </section>
  <section class="access sheet" id="access">
-  <div>
+   <div class="visit-heading">
    <span class="caption">Access</span><h2 data-en="Plan your visit">店舗案内</h2>
    <p class="route" data-en="About a minute on foot from the west exit of Gakugei-daigaku Station on the Tokyu Toyoko Line.">東急東横線「学芸大学駅」<br>西口から徒歩約1分。</p>
-   <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=東京都目黒区鷹番3-8-4+GGビル" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#pin"/></svg><span data-en="Open in Google Maps">Google マップで開く</span><svg class="icon"><use href="#out"/></svg></a>
+   </div>
+   <div class="visit-map">
+    <iframe id="map-frame" title="LB BAR 周辺地図" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=LB+coffee+%26+bar+東京都目黒区鷹番3-8-4" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#pin"/></svg><span data-en="Open in Google Maps">Google マップで開く</span><svg class="icon"><use href="#out"/></svg></a>
   </div>
   <div>
    <dl>
@@ -618,6 +633,11 @@ $('#copy').onclick=async()=>{
 };
 function language(idx){
   lang=idx;document.documentElement.lang=say('ja','en');
+  const map=$('#map-frame');
+  map.title=say('LB BAR 周辺地図','Map showing the building for LB BAR in Tokyo');
+  const address=new URL($('a.map').href).searchParams.get('query');
+  const url='https://www.google.com/maps?'+new URLSearchParams({q:address,hl:document.documentElement.lang,z:17,output:'embed'});
+  if(map.src!==url)map.src=url;
   document.title=say('LB BAR ｜ 学芸大学・東京','LB BAR | Gakugei-daigaku, Tokyo');
   translations.forEach(([el,ja,en])=>{el.innerHTML=say(ja,en)});
   labels.forEach(([sel,ja,en])=>all(sel).forEach(el=>el.setAttribute('aria-label',say(ja,en))));
