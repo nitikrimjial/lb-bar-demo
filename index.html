@@ -24,15 +24,15 @@ button:disabled{cursor:default}
 .skip:focus{position:fixed;left:18px;top:10px;background:black;padding:12px;z-index:10}
 .icon{display:inline-block;width:1.15em;height:1.15em;stroke:currentColor;stroke-width:1.3;fill:none;vertical-align:middle}
 .defs{position:absolute}
-#mast,.toolbar,.languages,nav,.location,.controls,.index,.hero-foot,.timing,.brand,.circle,.light-controls,footer,.section-head,.textlink,.map{display:flex;align-items:center}
+#mast,.toolbar,.languages,nav,.location,.controls,.index,.hero-foot,.timing,.brand,.circle,.light-controls,footer,.section-head{display:flex;align-items:center}
 #mast{position:fixed;inset:0 0 auto;z-index:5;justify-content:space-between;padding:0 var(--side);height:106px;transition:background .35s,height .35s;gap:22px}
 #mast.scrolled,#mast.open{background:#10150f;height:var(--nav-height)}
 .brand{white-space:nowrap;gap:14px;letter-spacing:.065em;font:normal 33px/1 var(--latin);color:#f5e6c9}
 .brand svg{width:47px;height:45px;color:var(--gold)}
 nav{gap:clamp(24px,3vw,60px);font-size:15px;letter-spacing:.11em}
 nav a{position:relative;white-space:nowrap;padding:8px 0}
-nav a:after,.textlink:after{content:"";position:absolute;bottom:2px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s}
-nav a:hover:after,nav a[aria-current]:after,.textlink:hover:after{transform:scaleX(1)}
+nav a:after{content:"";position:absolute;bottom:2px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 .cafe{font:normal 1.13em/1.4 var(--latin);letter-spacing:.045em}
 .cafe .icon{width:12px;height:12px;color:var(--gold);margin-left:4px;vertical-align:1px}
 .toolbar{gap:clamp(20px,2.4vw,48px)}
@@ -81,14 +81,14 @@ nav a:hover:after,nav a[aria-current]:after,.textlink:hover:after{transform:scal
 .playback.paused:before{width:0;height:0;border:7px solid transparent;border-right:0;border-left:11px solid currentColor;margin-left:2px}
 .playback:hover{color:white}
 .circle{border:1px solid #fffc;justify-content:center;border-radius:50%;width:48px;height:48px;transition:background .25s,border-color .25s}
-.circle .icon,.textlink .icon{width:22px;stroke-width:1.1}
+.circle .icon{width:22px;stroke-width:1.1}
 .prev .icon{transform:rotate(180deg)}
 .index{gap:14px;font:15px var(--latin);margin-left:12px;letter-spacing:.07em;color:#e1dbc9}
 #number{color:white}
 .index>div{position:relative;width:86px;height:1px;background:#fff5}
 .index i{display:block;position:absolute;background:var(--gold);width:33.33%;height:1px;transition:transform .5s}
-.down{font:italic 16px var(--latin);position:absolute;left:50%;transform:translateX(-50%);letter-spacing:.04em}
-.down:after{content:"";position:absolute;top:calc(100% + 15px);left:50%;width:1px;height:10vh;background:#ebd7ac}
+.down{position:absolute;left:50%;transform:translateX(-50%);width:44px;height:44px;display:grid;place-items:center;color:var(--gold)}
+.down svg{transform:rotate(90deg);width:32px;height:24px}
 .timing{gap:24px;white-space:nowrap;flex:none;line-height:1}
 .timing span{font-size:14px;letter-spacing:.1em}
 .timing strong{display:flex;align-items:center;gap:14px;font:normal 24px var(--latin);letter-spacing:.035em}
@@ -98,9 +98,6 @@ nav a:hover:after,nav a[aria-current]:after,.textlink:hover:after{transform:scal
 .sheet{background:var(--paper);color:var(--ink);color-scheme:light}
 h2{font-size:clamp(32px,3.1vw,58px);font-weight:500;line-height:1.6;letter-spacing:.08em}
 :lang(en) h2{letter-spacing:-.03em;line-height:1.14;font-family:var(--latin)}
-.caption{display:flex;align-items:center;gap:18px;font:italic 21px var(--latin);letter-spacing:.07em;color:#ae873e;margin-bottom:20px}
-.caption:before{content:'';height:1px;width:42px;background:currentColor}
-.sheet .caption{color:#80612e}
 /* Keep each destination centered in the visible area below the fixed bar.
    Taller content can grow naturally without clipping or an inner scrollbar. */
 main>section[id]{
@@ -115,10 +112,8 @@ main>section[id]{
 .words h2{font-size:clamp(29px,2.58vw,54px);margin-bottom:30px}
 .words p{max-width:34em;margin-top:22px;line-height:2.2;letter-spacing:.08em}
 :lang(en) .words p{letter-spacing:.02em;line-height:1.9}
-.textlink{width:fit-content;margin-top:38px;gap:36px;padding-bottom:7px;border-bottom:1px solid #8b8d76;position:relative}
 .menu,.access{padding-inline:max(var(--side),calc((100% - 1230px)/2))}
 .menu{background:#182118}
-.menu .caption,.gallery .caption{color:var(--gold)}
 .menu-wrap,.access{display:grid;grid-template-columns:32fr 57fr;gap:11%}
 .menu-intro{align-self:start}
 .charge{margin:44px 0 19px;display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid #d8c38e55;padding-top:24px;font-size:15px}
@@ -147,15 +142,15 @@ main>section[id]{
 #photos button:last-child img{object-position:79% center}
 #photos button:hover,#photos button:focus-visible{opacity:1}
 #photos button:after{position:absolute;content:"+";bottom:12px;right:14px;background:#0a0e0c94;width:36px;height:36px;border:1px solid #fffb;border-radius:50%;font:24px/36px var(--latin)}
+#photos:after{content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;z-index:2;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+#photos.advancing:after{animation:progress var(--delay) linear forwards}
+@keyframes progress{to{transform:scaleX(1)}}
 .gallery-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
 #gallery-label{color:#e6d6b8;font-size:16px}
 .access{grid-template-columns:minmax(0,44fr) minmax(0,50fr);column-gap:6%;row-gap:22px}
 .visit-map{grid-area:1/2/3/3;align-self:center;display:grid;grid-template-columns:minmax(0,1fr)}
-#map-frame{width:100%;height:clamp(340px,min(41vw,100svh - 206px),510px);background:#dddcd2;border:1px solid #b4b6a8;border-bottom:0;display:block}
+#map-frame{width:100%;height:clamp(340px,min(41vw,100svh - 206px),510px);background:#dddcd2;border:1px solid #b4b6a8;display:block}
 .route{margin-top:16px;font-size:17px;line-height:1.85}
-.map{background:var(--ink);color:var(--paper);gap:15px;justify-content:flex-start;padding:15px 22px;font-size:15px}
-.map:hover{background:#454f36}
-.map svg:last-child{margin-left:auto;width:13px}
 dl>div{display:grid;grid-template-columns:23% 1fr;gap:4%;border-top:1px solid #adad9a;padding:clamp(12px,2svh,20px) 0}
 dl>div:last-child{border-bottom:1px solid #adad9a}
 dt{color:#665435}
@@ -200,7 +195,6 @@ dialog::backdrop{background:#080c08ed}
  .menu-wrap{grid-template-columns:1fr;gap:42px}
  .access{grid-template-columns:minmax(0,1fr);gap:12px}
  .visit-map{grid-area:auto}
- .access .caption{display:none}
  .route{margin-top:6px}
  #map-frame{height:clamp(250px,30svh,350px)}
  .charge{padding-top:0;border:none;margin:20px 0 8px}
@@ -237,8 +231,6 @@ dialog::backdrop{background:#080c08ed}
  .words{padding-inline:1%}
  .words p{margin-top:14px;line-height:1.85}
  .words h2{margin-bottom:14px;font-size:clamp(26px,7.2vw,35px)}
- .textlink{margin-top:18px}
- .caption{font-size:18px;margin-bottom:12px}
  .menu,.access,.gallery{padding-inline:7%}
  .menu-wrap{gap:20px}
  .access{gap:14px}
@@ -254,7 +246,7 @@ dialog::backdrop{background:#080c08ed}
  #photos [data-slot="left"]{left:-100%}
  #photos [data-slot="right"]{left:100%}
  .gallery-bar{margin-top:14px}
- #gallery-label{font-size:14px;letter-spacing:0}
+ #gallery-label,#photoTitle{font-size:14px;letter-spacing:0}
  .route{font-size:15px;margin-top:6px;line-height:1.6}
  #map-frame{height:clamp(225px,31svh,330px)}
  dl>div{grid-template-columns:22% 1fr;gap:8px;font-size:14px;padding:9px 0;line-height:1.65}
@@ -263,7 +255,6 @@ dialog::backdrop{background:#080c08ed}
  .light-controls{padding:10px}
  footer{display:grid;grid-template-columns:1fr auto;text-align:left;padding:38px var(--side)}
  footer div{grid-area:2/1/3/3}
- .map{padding:10px 14px;font-size:14px;gap:10px}
 }
 @media(max-width:410px){
  .hero-foot .controls{gap:1px}
@@ -343,7 +334,7 @@ dialog::backdrop{background:#080c08ed}
     <div class="index" aria-hidden="true"><span id="number">01</span><div><i></i></div>03</div>
     <span class="sr" aria-live="polite" id="announcer"></span>
    </div>
-   <a class="down" href="#concept" aria-label="下へスクロール">Scroll</a>
+   <a class="down" href="#concept" aria-label="下へスクロール"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
    <a class="timing" href="#access"><span data-en="Mon–Sat">月〜土</span><strong>21:00 <i></i> 05:00</strong></a>
   </div>
  </section>
@@ -351,17 +342,14 @@ dialog::backdrop{background:#080c08ed}
  <section class="concept sheet" id="concept">
   <div class="room" role="img" aria-label="緑に囲まれたカウンターのイメージ"></div>
   <div class="words">
-   <span class="caption">LB BAR</span>
    <h2><span data-en="Upstairs,">駅前の路地から、</span><br><span data-en="the night slows down.">二階の灯りへ。</span></h2>
    <p data-en="A short walk from the west exit of Gakugei-daigaku Station, a flight of stairs leads to a counter lit by small lamps among the ferns.">学芸大学駅の西口を出て、すぐ。階段を上がった先に、葉のあいだからやわらかな灯りがこぼれるカウンターがあります。</p>
    <p data-en="Settle in with a whisky on ice, or linger over a conversation with a friend. Stay for one drink or watch the night give way to morning.">ひとりで、氷の音に耳をすませる夜。ふたりで、話の続きを楽しむ夜。思い思いのひとときを、一杯のお酒とともに。</p>
-   <a class="textlink" href="#menu"><span data-en="Explore the menu">お品書きを見る</span><svg class="icon"><use href="#arrow"/></svg></a>
   </div>
  </section>
  <section id="menu" class="menu">
   <div class="menu-wrap">
    <div class="menu-intro">
-    <span class="caption">Menu</span>
     <h2 data-en="Food & drinks">お品書き</h2>
     <div class="charge"><span data-en="Cover charge">チャージ</span><strong data-en="¥1,000 / 2 hours">2時間 1,000円</strong></div>
     <p class="aside" data-en="Selected items from the bar’s published menu. Prices and availability may change.">掲載メニューの一部をご紹介しています。内容・価格は変更となる場合がございます。</p>
@@ -373,7 +361,7 @@ dialog::backdrop{background:#080c08ed}
   </div>
  </section>
  <section class="gallery" id="gallery">
-  <div class="section-head"><div><span class="caption">Gallery</span><h2 data-en="After dark">夜の風景</h2></div><span class="aside" data-en="Concept imagery · Select to enlarge">イメージ写真 ・ 選択して拡大</span></div>
+  <div class="section-head"><h2 data-en="After dark">夜の風景</h2><span class="aside" data-en="Concept imagery · Select to enlarge">イメージ写真 ・ 選択して拡大</span></div>
   <div id="photos"></div>
   <div class="gallery-bar">
    <span id="gallery-label"></span>
@@ -386,12 +374,11 @@ dialog::backdrop{background:#080c08ed}
  </section>
  <section class="access sheet" id="access">
    <div class="visit-heading">
-   <span class="caption">Access</span><h2 data-en="Plan your visit">店舗案内</h2>
+   <h2 data-en="Plan your visit">店舗案内</h2>
    <p class="route" data-en="About a minute on foot from the west exit of Gakugei-daigaku Station on the Tokyu Toyoko Line.">東急東横線「学芸大学駅」<br>西口から徒歩約1分。</p>
    </div>
    <div class="visit-map">
     <iframe id="map-frame" title="LB BAR 周辺地図" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=LB+coffee+%26+bar+東京都目黒区鷹番3-8-4" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#pin"/></svg><span data-en="Open in Google Maps">Google マップで開く</span><svg class="icon"><use href="#out"/></svg></a>
   </div>
   <div>
    <dl>
@@ -410,7 +397,14 @@ dialog::backdrop{background:#080c08ed}
 <dialog id="zoom" aria-label="拡大写真">
  <button class="close" aria-label="閉じる">×</button>
  <img id="large" alt="">
- <div class="light-controls"><button class="circle prev" aria-label="前の写真"><svg class="icon"><use href="#arrow"/></svg></button><span id="photoTitle" aria-live="polite"></span><button class="circle next" aria-label="次の写真"><svg class="icon"><use href="#arrow"/></svg></button></div>
+ <div class="light-controls">
+  <span id="photoTitle"></span>
+  <div class="controls">
+   <button class="circle prev" aria-label="前の写真"><svg class="icon"><use href="#arrow"/></svg></button>
+   <button class="playback" aria-label="自動再生を停止"></button>
+   <button class="circle next" aria-label="次の写真"><svg class="icon"><use href="#arrow"/></svg></button>
+  </div>
+ </div>
 </dialog>
 <dialog id="contact">
  <button class="close" aria-label="閉じる">×</button>
@@ -563,17 +557,26 @@ narrow.addEventListener('change',()=>gallery());
 $('.room').style.backgroundImage='url("'+$('#counter').src+'")';
 
 // Each slideshow has its own play state. Only advance while in view.
-function rotation(area,advance){
+function rotation(area,advance,delay=6000){
   const controls=area.querySelector('.controls'), play=controls.querySelector('.playback');
+  const photos=area.querySelector('#photos');
+  if(photos)photos.style.setProperty('--delay',delay+'ms');
   let running=!reduced.matches, visible=false, timer;
   function schedule(){
     clearTimeout(timer);
+    photos?.classList.remove('advancing');
     play.classList.toggle('paused',!running);
     const label=running?say('自動再生を停止','Pause slideshow'):say('自動再生を開始','Play slideshow');
     play.setAttribute('aria-label',label);
     play.title=label;
-    if(!running || !visible || document.hidden || $('dialog[open]') || mast.classList.contains('open'))return;
-    timer=setTimeout(()=>{advance(1,true);schedule()},6000);
+    const inView=area===zoom ? zoom.open : visible && !$('dialog[open]');
+    if(!running || !inView || document.hidden || mast.classList.contains('open'))return;
+    if(photos){
+      // Restart the progress line when a visitor swipes or steps manually.
+      void photos.offsetWidth;
+      photos.classList.add('advancing');
+    }
+    timer=setTimeout(()=>{advance(1,true);schedule()},delay);
   }
   function move(d){
     advance(d,false);
@@ -588,13 +591,13 @@ function rotation(area,advance){
     }
   });
   area.addEventListener('focusin',e=>{
-    if(e.target!==play && e.target.matches(':focus-visible')){running=false;schedule()}
+    if(e.target!==play && !e.target.matches('.close') && e.target.matches(':focus-visible')){running=false;schedule()}
   });
   reduced.addEventListener('change',()=>{running=!reduced.matches;schedule()});
-  new IntersectionObserver(([entry])=>{
-    visible=entry.intersectionRatio>=.35;
+  if(area!==zoom)new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting && entry.intersectionRatio>=.2;
     schedule();
-  },{threshold:.35}).observe(area);
+  },{threshold:.2}).observe(photos||area);
   document.addEventListener('visibilitychange',schedule);
   new MutationObserver(schedule).observe(burger,{attributes:true,attributeFilter:['aria-expanded']});
   for(const dialog of all('dialog')){
@@ -603,12 +606,9 @@ function rotation(area,advance){
   return {move,schedule};
 }
 const intro=rotation($('.hero'),(d,auto)=>hero(slide+d,auto));
-const reel=rotation($('#gallery'),gallery);
-for(const [cls,d] of [['.prev',-1],['.next',1]]){
-  $('#zoom '+cls).onclick=()=>photo(focusPhoto+d);
-}
-zoom.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')photo(focusPhoto-1);if(e.key==='ArrowRight')photo(focusPhoto+1)});
-for(const [area,move] of [[$('.hero'),intro.move],[$('#photos'),reel.move],[zoom,d=>photo(focusPhoto+d)]]){
+const reel=rotation($('#gallery'),gallery,4500);
+const enlarged=rotation(zoom,d=>photo(focusPhoto+d),4500);
+for(const [area,move] of [[$('.hero'),intro.move],[$('#photos'),reel.move],[zoom,enlarged.move]]){
   let start;
   area.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
   area.addEventListener('touchend',e=>{
@@ -635,7 +635,7 @@ function language(idx){
   lang=idx;document.documentElement.lang=say('ja','en');
   const map=$('#map-frame');
   map.title=say('LB BAR 周辺地図','Map showing the building for LB BAR in Tokyo');
-  const address=new URL($('a.map').href).searchParams.get('query');
+  const address='LB coffee & bar 東京都目黒区鷹番3-8-4';
   const url='https://www.google.com/maps?'+new URLSearchParams({q:address,hl:document.documentElement.lang,z:17,output:'embed'});
   if(map.src!==url)map.src=url;
   document.title=say('LB BAR ｜ 学芸大学・東京','LB BAR | Gakugei-daigaku, Tokyo');
@@ -643,7 +643,7 @@ function language(idx){
   labels.forEach(([sel,ja,en])=>all(sel).forEach(el=>el.setAttribute('aria-label',say(ja,en))));
   $('#copied').textContent='';
   $('#jp').setAttribute('aria-pressed',lang===0);$('#en').setAttribute('aria-pressed',lang===1);
-  setNav(false);renderMenu();gallery();hero(slide);intro.schedule();reel.schedule();
+  setNav(false);renderMenu();gallery();hero(slide);intro.schedule();reel.schedule();enlarged.schedule();
 }
 $('#en').onclick=()=>language(1);
 $('#jp').onclick=()=>language(0);
